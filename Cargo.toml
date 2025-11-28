@@ -1,0 +1,14 @@
+[package]
+name = "nextdns-updater"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.12.24", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1.48.0", features = ["rt", "macros", "time"] }
+
+[profile.release]
+opt-level = "z"     # Optimize for size
+lto = true          # Link-time optimization
+codegen-units = 1   # Better optimization
+strip = true        # Remove debug symbols
